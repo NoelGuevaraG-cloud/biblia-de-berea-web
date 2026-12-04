@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123c24">
+<meta name="description" content="Biblia de Berea: una herramienta gratuita para leer y estudiar las Escrituras, sin necesidad de Internet.">
+
+<title>Biblia de Berea | La Palabra siempre contigo</title>
+
+<style>
+:root {
+  --verde: #123c24;
+  --verde-claro: #1d6034;
+  --crema: #fffaf0;
+  --dorado: #d9ad43;
+  --texto: #252b24;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: var(--crema);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+header {
+  background: var(--verde);
+  color: white;
+  padding: 15px 5%;
+  text-align: center;
+  border-bottom: 3px solid var(--dorado);
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 6vw, 2.6rem);
+}
+
+header p {
+  margin: 5px 0 0;
+  color: #f5d982;
+  font-size: 0.95rem;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 12px;
+  background: #eae6d9;
+}
+
+nav a {
+  color: var(--verde);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.hero {
+  background: var(--verde);
+  color: white;
+  text-align: center;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  max-height: 310px;
+  object-fit: cover;
+}
+
+.hero-content {
+  padding: 22px 18px 28px;
+}
+
+.hero h2 {
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+  margin: 0 0 12px;
+  color: #f4d77d;
+}
+
+.versiculo {
+  max-width: 650px;
+  margin: auto;
+  font-style: italic;
+}
+
+.versiculo strong {
+  display: block;
+  margin-top: 8px;
+  color: #f4d77d;
+  font-style: normal;
+}
+
+section {
+  padding: 30px 6%;
+  max-width: 950px;
+  margin: auto;
+}
+
+h2 {
+  color: var(--verde);
+  text-align: center;
+}
+
+.offline {
+  background: #e7edcf;
+  border-top: 2px solid #d4bd65;
+  border-bottom: 2px solid #d4bd65;
+  text-align: center;
+  padding: 30px 18px;
+}
+
+.offline h2 {
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  margin: 5px 0;
+}
+
+.offline .icon {
+  font-size: 2.3rem;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.feature {
+  background: white;
+  border: 1px solid #e5dfcf;
+  border-radius: 10px;
+  padding: 17px;
+  text-align: center;
+}
+
+.feature h3 {
+  color: var(--verde);
+  margin-top: 5px;
+}
+
+.flag {
+  width: 48px;
+  height: 30px;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+
+.download {
+  text-align: center;
+  background: #edf0df;
+  border-radius: 12px;
+  padding: 25px 15px;
+}
+
+.download a {
+  display: inline-block;
+  background: var(--verde-claro);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 14px 24px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+footer {
+  background: var(--verde);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  border-top: 4px solid var(--dorado);
+}
+
+footer p {
+  margin: 5px;
+}
+
+footer .quote {
+  color: #f5d982;
+  font-style: italic;
+}
+
+@media (max-width: 420px) {
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 0.82rem;
+  }
+
+  section {
+    padding: 24px 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>📖 Biblia de Berea</h1>
+  <p>Hechos 17:10-11</p>
+</header>
+
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#proposito">Proyecto</a>
+  <a href="#funciones">Funciones</a>
+  <a href="#descarga">Descargar</a>
+</nav>
+
+<main>
+
+<div class="hero" id="inicio">
+
+  <img
+    src="assets/biblia-abierta.webp"
+    alt="Biblia abierta sobre una mesa"
+    width="1200"
+    height="500"
+    fetchpriority="high"
+  >
+
+  <div class="hero-content">
+    <h2>Escudriñad las Escrituras</h2>
+
+    <div class="versiculo">
+      «Porque ellos, recibiendo la palabra con toda
+      solicitud, escudriñaban cada día las Escrituras,
+      para ver si estas cosas eran así».
+
+      <strong>Hechos 17:11</strong>
+    </div>
+  </div>
+</div>
+
+<div class="offline">
+  <div class="icon">📵</div>
+  <h2>La Palabra siempre contigo.</h2>
+
+  <p><strong>Sin Internet. Sin publicidad.
+  Sin suscripciones.</strong></p>
+
+  <p>
+    Lee y estudia las Escrituras donde estés,
+    sin depender de una conexión a Internet.
+  </p>
+</div>
+
+<section id="proposito">
+  <h2>¿Qué es Biblia de Berea?</h2>
+
+  <p>
+    Biblia de Berea es una aplicación gratuita para
+    Android, creada para facilitar la lectura y el
+    estudio de las Sagradas Escrituras.
+  </p>
+
+  <p>
+    Su propósito es acercar la Palabra de Dios a todas
+    las personas, ofreciendo una herramienta sencilla,
+    práctica y accesible, incluso para quienes no
+    disponen de conexión a Internet.
+  </p>
+</section>
+
+<section id="funciones">
+  <h2>¿Qué encontrarás?</h2>
+
+  <div class="features">
+
+    <div class="feature">
+      <h3>📖 Lectura bíblica</h3>
+      <p>Acceso a las Escrituras en Reina-Valera 1909.</p>
+    </div>
+
+    <div class="feature">
+      <h3>🔎 Estudio bíblico</h3>
+      <p>Herramientas complementarias para profundizar
+      en la Palabra.</p>
+    </div>
+
+    <div class="feature">
+      <h3>📚 Navegación sencilla</h3>
+      <p>Acceso a los libros y capítulos de la Biblia.</p>
+    </div>
+
+    <div class="feature">
+      <h3>📴 Sin conexión</h3>
+      <p>Consulta el contenido bíblico sin necesitar
+      datos móviles ni Wi-Fi.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="descarga">
+  <div class="download">
+    <h2>Descarga gratuita</h2>
+
+    <p>
+      Lleva Biblia de Berea contigo.
+      Disponible para dispositivos Android.
+    </p>
+
+    <!-- IMPORTANTE: cambia TU-USUARIO por tu usuario de GitHub
+         y, si tu repositorio se llama distinto, cambia también
+         "biblia-de-berea" en la ruta. -->
+    <a href="https://github.com/TU-USUARIO/biblia-de-berea/releases/latest/download/biblia-de-berea.apk"
+       download>
+      Descargar aplicación (APK)
+    </a>
+
+    <p><small>Android 5.0 o superior. Al instalar, permite
+    «instalar apps de orígenes desconocidos».</small></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+
+  <svg class="flag" viewBox="0 0 90 55"
+       xmlns="http://www.w3.org/2000/svg"
+       role="img" aria-label="Bandera de Nicaragua">
+    <rect width="90" height="55" fill="white"/>
+    <rect width="90" height="18.33" fill="#0067a5"/>
+    <rect y="36.67" width="90" height="18.33" fill="#0067a5"/>
+    <path d="M45 20 L55 35 L35 35 Z"
+          fill="#d8b84b"/>
+    <circle cx="45" cy="30" r="2.2"
+            fill="#174c37"/>
+  </svg>
+
+  <p><strong>Nicaragua, tierra de fe y esperanza.</strong></p>
+
+  <p class="quote">
+    «Escudriñad las Escrituras» — Juan 5:39
+  </p>
+
+  <p>Un proyecto al servicio de la Palabra de Dios.</p>
+
+  <p>© Biblia de Berea</p>
+
+</footer>
+
+</body>
+</html>
