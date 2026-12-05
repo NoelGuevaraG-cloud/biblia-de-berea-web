@@ -48,9 +48,14 @@ blockquote { margin: 0 0 1rem; font-size: clamp(1.25rem, 2.6vw, 1.8rem); font-st
 figcaption { color: var(--oro); font-size: .9rem; letter-spacing: .075em; }
 
 .seccion { padding-block: clamp(2.4rem, 6vw, 4.75rem); }
-.proyecto, .informacion { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 6vw, 6rem); }
+.proyecto, .dedicatoria, .ofrenda, .informacion { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 6vw, 6rem); }
 .seccion p, dd, .descarga p { color: var(--muted); }
 .proyecto p { max-width: 39ch; }
+.dedicatoria { border-top: 1px solid var(--linea); }
+.dedicatoria strong { color: var(--tinta); font: bold 1.15rem Georgia, serif; }
+.ofrenda { align-items: start; border-bottom: 1px solid var(--linea); }
+.transferencia { padding: clamp(1rem, 4vw, 1.65rem); border: 1px solid var(--linea); border-inline-start: 4px solid #aa813c; border-radius: .35rem; background: #f1ecdf; }
+.transferencia h3 { margin: 0 0 .4rem; font: 500 1.32rem / 1.25 Georgia, serif; }
 .funciones { margin: 0; }
 .funciones div { padding: .65rem 0; border-top: 1px solid var(--linea); }
 .funciones div:last-child { border-bottom: 1px solid var(--linea); }
@@ -62,7 +67,7 @@ dd { margin: 0; }
 footer { border-top: 2px solid #aa813c; }
 
 @media (max-width: 44rem) {
-  .portada-interior, .proyecto, .informacion { grid-template-columns: 1fr; }
+  .portada-interior, .proyecto, .dedicatoria, .ofrenda, .informacion { grid-template-columns: 1fr; }
   .versiculo { width: min(100%, 27rem); border-radius: 4.5rem 4.5rem .4rem .4rem; }
   .versiculo img { width: 76px; }
 }
