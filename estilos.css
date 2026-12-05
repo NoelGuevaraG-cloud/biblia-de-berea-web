@@ -56,6 +56,10 @@ figcaption { color: var(--oro); font-size: .9rem; letter-spacing: .075em; }
 .ofrenda { align-items: start; border-bottom: 1px solid var(--linea); }
 .transferencia { padding: clamp(1rem, 4vw, 1.65rem); border: 1px solid var(--linea); border-inline-start: 4px solid #aa813c; border-radius: .35rem; background: #f1ecdf; }
 .transferencia h3 { margin: 0 0 .4rem; font: 500 1.32rem / 1.25 Georgia, serif; }
+.cuentas { margin: .75rem 0 1rem; }
+.cuentas div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem 1rem; padding: .55rem 0; border-top: 1px solid var(--linea); }
+.cuentas div:last-child { border-bottom: 1px solid var(--linea); }
+.cuentas dd { font-variant-numeric: tabular-nums; }
 .funciones { margin: 0; }
 .funciones div { padding: .65rem 0; border-top: 1px solid var(--linea); }
 .funciones div:last-child { border-bottom: 1px solid var(--linea); }
