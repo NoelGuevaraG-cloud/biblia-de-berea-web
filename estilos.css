@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light;
+  --bosque: #102d24;
+  --pino: #173a2e;
+  --oro: #e4bd73;
+  --papel: #fbf8f0;
+  --tinta: #172e25;
+  --muted: #42564b;
+  --linea: #d8cdb5;
+  font: 100% / 1.65 system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--papel); color: var(--tinta); }
+a { color: inherit; text-underline-offset: .22em; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+img { display: block; }
+p { margin: 0 0 1rem; }
+p:last-child { margin-bottom: 0; }
+h1, h2, blockquote { font-family: Georgia, serif; }
+h1, h2 { margin: 0 0 .65rem; line-height: 1.12; font-weight: 500; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.65rem); }
+.ancho { width: min(100% - clamp(2rem, 9vw, 8rem), 72rem); margin-inline: auto; }
+.salto { position: absolute; z-index: 1; inset: 1rem auto auto 1rem; padding: .6rem 1rem; background: var(--papel); }
+.salto:not(:focus) { clip-path: inset(50%); }
+
+.cabecera, footer { background: var(--bosque); color: var(--papel); }
+.cabecera { border-bottom: 1px solid #ffffff26; }
+.barra { min-height: 4.65rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem 2rem; padding-block: .65rem; }
+.marca { display: inline-flex; align-items: center; gap: .65rem; font: 1.3rem Georgia, serif; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .05rem clamp(.9rem, 3vw, 2rem); }
+nav a { display: grid; align-items: center; min-height: 2.75rem; font-size: .95rem; text-decoration-color: transparent; }
+nav a:hover { color: var(--oro); text-decoration-color: currentColor; }
+
+.portada { color: var(--papel); background: radial-gradient(ellipse at 76% 35%, #245141, var(--bosque) 74%); border-bottom: 3px solid var(--oro); }
+.portada-interior { display: grid; grid-template-columns: 1.17fr .83fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(3rem, 8vw, 7rem); }
+h1 { font-size: clamp(3rem, 6.8vw, 6.3rem); letter-spacing: -.055em; }
+.lema { color: var(--oro); font: clamp(1.32rem, 2.5vw, 2rem) / 1.3 Georgia, serif; }
+.introduccion { max-width: 33ch; margin-bottom: 1.8rem; color: #e0e9df; font-size: 1.08rem; }
+.boton { display: inline-block; width: fit-content; max-width: 100%; padding: .7rem 1.1rem; border: 1px solid transparent; border-radius: .3rem; background: var(--oro); color: var(--bosque); font: 650 1rem / 1.5 system-ui, sans-serif; text-decoration: none; }
+a.boton:hover { background: #f7d897; }
+a.boton:focus-visible { outline-color: var(--papel); }
+.boton:disabled { background: #e8dfcd; border-color: #cdbfa4; color: #4a4b3c; cursor: default; }
+.versiculo { padding: clamp(1.4rem, 4vw, 3.25rem); border: 1px solid #e4bd7370; border-radius: 7rem 7rem .4rem .4rem; text-align: center; background: #102d2438; }
+.versiculo img { margin-inline: auto; max-width: 100%; height: auto; }
+figure { margin: 1rem 0 0; }
+blockquote { margin: 0 0 1rem; font-size: clamp(1.25rem, 2.6vw, 1.8rem); font-style: italic; line-height: 1.38; }
+figcaption { color: var(--oro); font-size: .9rem; letter-spacing: .075em; }
+
+.seccion { padding-block: clamp(2.4rem, 6vw, 4.75rem); }
+.proyecto, .informacion { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 6vw, 6rem); }
+.seccion p, dd, .descarga p { color: var(--muted); }
+.proyecto p { max-width: 39ch; }
+.funciones { margin: 0; }
+.funciones div { padding: .65rem 0; border-top: 1px solid var(--linea); }
+.funciones div:last-child { border-bottom: 1px solid var(--linea); }
+dt { font-weight: 650; }
+dd { margin: 0; }
+.descarga { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2.5rem; padding: clamp(1.25rem, 4vw, 2.75rem); border: 1px solid var(--linea); border-inline-start: 4px solid #aa813c; border-radius: .35rem; background: #f1ecdf; }
+.descarga h2, .informacion h2 { font-size: clamp(1.55rem, 3vw, 2rem); }
+.informacion a { color: var(--pino); font-weight: 600; }
+footer { border-top: 2px solid #aa813c; }
+
+@media (max-width: 44rem) {
+  .portada-interior, .proyecto, .informacion { grid-template-columns: 1fr; }
+  .versiculo { width: min(100%, 27rem); border-radius: 4.5rem 4.5rem .4rem .4rem; }
+  .versiculo img { width: 76px; }
+}
+
+@media (forced-colors: active) {
+  .boton { border-color: ButtonText; }
+  .boton:disabled { border-color: GrayText; color: GrayText; }
+}
