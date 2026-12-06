@@ -92,6 +92,10 @@ dd { margin: 0; }
 .alcance dd { color: var(--muted); font-variant-numeric: tabular-nums; }
 .nota-alcance { max-width: 65ch; margin: .85rem 0 0; color: var(--muted); }
 footer { border-top: 2px solid #aa813c; }
+.contacto { padding-block: 1.25rem 1.6rem; border-top: 1px solid #ffffff26; }
+.contacto h2 { margin-bottom: .2rem; font-size: 1.45rem; }
+.contacto address { display: flex; flex-wrap: wrap; column-gap: 1.8rem; font-style: normal; }
+.contacto a { display: grid; align-items: center; min-height: 2.75rem; max-width: 100%; color: var(--oro); overflow-wrap: anywhere; }
 
 @media (max-width: 44rem) {
   .portada-interior, .proyecto, .dedicatoria, .ofrenda, .informacion { grid-template-columns: 1fr; }
