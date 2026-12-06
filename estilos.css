@@ -64,7 +64,9 @@ figcaption { color: var(--oro); font-size: .9rem; letter-spacing: .075em; }
 .copiar-cuenta { min-height: 2.75rem; padding: .35rem .75rem; border: 1px solid #9b783d; border-radius: .3rem; background: var(--papel); color: var(--bosque); font: 650 1rem / 1.4 system-ui, sans-serif; cursor: pointer; }
 .copiar-cuenta:hover { background: #f7e8c8; }
 .copiar-cuenta:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-.estado-copia {
+.espacio-copia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   flex-basis: 100%;
   color: var(--pino);
   font-size: .9375rem;
@@ -72,7 +74,10 @@ figcaption { color: var(--oro); font-size: .9rem; letter-spacing: .075em; }
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
-.estado-copia:empty { position: absolute; }
+.espacio-copia:not([data-confirmacion]) { position: absolute; }
+.estado-copia, .espacio-copia::before, .espacio-copia::after { grid-area: 1 / 1; }
+.espacio-copia::before { content: attr(data-confirmacion); visibility: hidden; }
+.espacio-copia::after { content: attr(data-alternativa); visibility: hidden; }
 .funciones { margin: 0; }
 .funciones div { padding: .65rem 0; border-top: 1px solid var(--linea); }
 .funciones div:last-child { border-bottom: 1px solid var(--linea); }
