@@ -64,7 +64,15 @@ figcaption { color: var(--oro); font-size: .9rem; letter-spacing: .075em; }
 .copiar-cuenta { min-height: 2.75rem; padding: .35rem .75rem; border: 1px solid #9b783d; border-radius: .3rem; background: var(--papel); color: var(--bosque); font: 650 1rem / 1.4 system-ui, sans-serif; cursor: pointer; }
 .copiar-cuenta:hover { background: #f7e8c8; }
 .copiar-cuenta:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-#estado-copia:empty { margin: 0; }
+.estado-copia {
+  flex-basis: 100%;
+  color: var(--pino);
+  font-size: .9375rem;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.estado-copia:empty { position: absolute; }
 .funciones { margin: 0; }
 .funciones div { padding: .65rem 0; border-top: 1px solid var(--linea); }
 .funciones div:last-child { border-bottom: 1px solid var(--linea); }
@@ -84,23 +92,6 @@ footer { border-top: 2px solid #aa813c; }
   .portada-interior, .proyecto, .dedicatoria, .ofrenda, .informacion { grid-template-columns: 1fr; }
   .versiculo { width: min(100%, 27rem); border-radius: 4.5rem 4.5rem .4rem .4rem; }
   .versiculo img { width: 76px; }
-  #estado-copia {
-    position: fixed;
-    z-index: 2;
-    inset-inline: 1rem;
-    bottom: max(1rem, env(safe-area-inset-bottom));
-    inline-size: max-content;
-    max-inline-size: calc(100% - 2rem);
-    margin: 0 auto;
-    padding: .7rem 1rem;
-    border-radius: .35rem;
-    background: var(--bosque);
-    color: var(--papel);
-    font-weight: 650;
-    box-shadow: 0 2px 10px #102d2440;
-    pointer-events: none;
-  }
-  #estado-copia:empty { margin-inline: auto; opacity: 0; }
 }
 
 @media (max-width: 34rem) {

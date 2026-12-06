@@ -1,25 +1,33 @@
-const estadoCopia = document.querySelector('#estado-copia');
-let temporizadorCopia;
+let copiaActiva;
 
 for (const boton of document.querySelectorAll('.copiar-cuenta')) {
   const numero = boton.previousElementSibling;
-  const [banco, moneda] = boton.closest('div').querySelector('dt').textContent.trim().split(' · ');
+  const estado = boton.nextElementSibling;
+  const fila = boton.closest('div');
+  const [banco, moneda] = fila.querySelector('dt').textContent.trim().split(' · ');
   boton.hidden = false;
 
   boton.addEventListener('click', async () => {
-    clearTimeout(temporizadorCopia);
-    estadoCopia.textContent = '';
+    if (copiaActiva) {
+      clearTimeout(copiaActiva.temporizador);
+      copiaActiva.estado.textContent = '';
+    }
+    const copia = { estado };
+    copiaActiva = copia;
     try {
       await navigator.clipboard.writeText(numero.textContent.trim());
-      estadoCopia.textContent = `Cuenta ${banco} en ${moneda.toLocaleLowerCase('es')} copiada.`;
-      temporizadorCopia = setTimeout(() => { estadoCopia.textContent = ''; }, 4500);
+      if (copiaActiva !== copia) return;
+      estado.textContent = `Cuenta ${banco} en ${moneda.toLocaleLowerCase('es')} copiada.`;
+      copia.temporizador = setTimeout(() => { estado.textContent = ''; }, 4500);
     } catch {
+      if (copiaActiva !== copia) return;
       const rango = document.createRange();
       rango.selectNodeContents(numero);
       const seleccion = window.getSelection();
       seleccion.removeAllRanges();
       seleccion.addRange(rango);
-      estadoCopia.textContent = 'Número seleccionado. Usa la opción Copiar de tu navegador.';
+      estado.textContent = 'Número seleccionado. Usa la opción Copiar de tu navegador.';
     }
+    fila.scrollIntoView({ block: 'nearest' });
   });
 }
