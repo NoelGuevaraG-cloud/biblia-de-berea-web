@@ -8,6 +8,7 @@
   <title>Biblia de Berea · Lectura y estudio bíblico</title>
   <link rel="icon" href="./marca.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./estilos.css">
+  <script src="./estadisticas.js" defer></script>
 </head>
 <body>
   <a class="salto" href="#contenido">Saltar al contenido</a>
@@ -74,7 +75,7 @@
         <h2 id="titulo-descarga">Descarga gratuita para Android</h2>
         <p id="estado-descarga">La descarga está en pausa mientras preparamos cambios en la aplicación.</p>
       </div>
-      <button class="boton" type="button" disabled aria-describedby="estado-descarga">Descargar APK</button>
+      <button class="boton" id="descargar-apk" type="button" disabled aria-describedby="estado-descarga">Descargar APK</button>
     </section>
 
     <section class="ancho seccion ofrenda" id="ofrenda" aria-labelledby="titulo-ofrenda">
@@ -97,15 +98,23 @@
     <div class="ancho seccion informacion">
       <section id="privacidad" aria-labelledby="titulo-privacidad">
         <h2 id="titulo-privacidad">Privacidad</h2>
-        <p>Esta web no incluye cookies propias, rastreadores, formularios, publicidad ni servicios de analítica. Cuando se sirve desde GitHub Pages, GitHub registra la dirección IP de los visitantes por seguridad.</p>
+        <p>Esta web no incluye formularios, publicidad ni cookies propias. GitHub Pages registra la dirección IP de los visitantes por seguridad. Si el contador de visitas está activo, GoatCounter mide el tráfico de forma agregada y sin cookies.</p>
         <p>La versión 0.9.5 de Android funciona sin permiso de Internet. Guarda el progreso y los estudios en el dispositivo. Al exportar un respaldo, tú eliges dónde guardar el archivo.</p>
         <p><a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">Declaración de privacidad de GitHub</a></p>
+        <p><a href="https://www.goatcounter.com/help/privacy" rel="noreferrer">Política de privacidad de GoatCounter</a></p>
       </section>
       <section id="licencias" aria-labelledby="titulo-licencias">
         <h2 id="titulo-licencias">Licencias</h2>
         <p>Consulta las atribuciones del texto bíblico y los materiales de estudio en <strong>Menú → Más → Ajustes → Licencias y créditos</strong> dentro de la aplicación. La licencia de la aplicación está pendiente de publicación.</p>
       </section>
     </div>
+    <section class="ancho alcance" id="alcance" aria-labelledby="titulo-alcance" data-goatcounter-site="">
+      <h2 id="titulo-alcance">Alcance del proyecto</h2>
+      <dl>
+        <div><dt>Visitas a la web</dt><dd id="total-visitas">Pendiente de activación</dd></div>
+        <div><dt>Descargas del APK</dt><dd id="total-descargas">Disponible con el próximo APK</dd></div>
+      </dl>
+    </section>
   </main>
 
   <footer>

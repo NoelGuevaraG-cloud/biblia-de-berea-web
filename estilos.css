@@ -68,6 +68,10 @@ dd { margin: 0; }
 .descarga { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2.5rem; padding: clamp(1.25rem, 4vw, 2.75rem); border: 1px solid var(--linea); border-inline-start: 4px solid #aa813c; border-radius: .35rem; background: #f1ecdf; }
 .descarga h2, .informacion h2 { font-size: clamp(1.55rem, 3vw, 2rem); }
 .informacion a { color: var(--pino); font-weight: 600; }
+.alcance { padding-block: 1.5rem 2.25rem; border-top: 1px solid var(--linea); }
+.alcance h2 { font-size: clamp(1.55rem, 3vw, 2rem); }
+.alcance dl { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 1rem 0 0; }
+.alcance dd { color: var(--muted); font-variant-numeric: tabular-nums; }
 footer { border-top: 2px solid #aa813c; }
 
 @media (max-width: 44rem) {

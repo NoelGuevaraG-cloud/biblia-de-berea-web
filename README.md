@@ -11,3 +11,8 @@ La URL prevista es `https://noelguevarag-cloud.github.io/biblia-de-berea-web/`. 
 ## APK de prueba
 
 La descarga pública está en pausa. Para reactivarla, comprueba la firma, el identificador de la app y la versión del APK. Adjunta el archivo a una publicación del repositorio web y verifica el enlace sin iniciar sesión antes de habilitarlo en `index.html`.
+
+## Contadores
+
+- **Visitas.** Crea o abre el sitio en GoatCounter. En **Settings**, activa **Allow adding visitor counts on your website** y deja desactivado el registro de visitas individuales. En `index.html`, completa `data-goatcounter-site` con el código del sitio, la parte que va antes de `.goatcounter.com`. La página carga la medición y consulta el total solo si el código está configurado.
+- **Descargas.** Al habilitar el próximo APK, conserva `id="descargar-apk"` en el enlace directo de GitHub Releases. El contador lee las descargas del archivo concreto enlazado. Durante la pausa, no consulta la API ni muestra un cero.
