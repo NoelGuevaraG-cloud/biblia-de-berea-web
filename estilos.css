@@ -81,6 +81,14 @@ footer { border-top: 2px solid #aa813c; }
   .versiculo img { width: 76px; }
 }
 
+@media (max-width: 22rem) {
+  .cabecera nav {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+}
+
 @media (forced-colors: active) {
   .boton { border-color: ButtonText; }
   .boton:disabled { border-color: GrayText; color: GrayText; }
