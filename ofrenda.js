@@ -3,6 +3,7 @@ let temporizadorCopia;
 
 for (const boton of document.querySelectorAll('.copiar-cuenta')) {
   const numero = boton.previousElementSibling;
+  const [banco, moneda] = boton.closest('div').querySelector('dt').textContent.trim().split(' · ');
   boton.hidden = false;
 
   boton.addEventListener('click', async () => {
@@ -10,7 +11,7 @@ for (const boton of document.querySelectorAll('.copiar-cuenta')) {
     estadoCopia.textContent = '';
     try {
       await navigator.clipboard.writeText(numero.textContent.trim());
-      estadoCopia.textContent = 'Número de cuenta copiado.';
+      estadoCopia.textContent = `Cuenta ${banco} en ${moneda.toLocaleLowerCase('es')} copiada.`;
       temporizadorCopia = setTimeout(() => { estadoCopia.textContent = ''; }, 4500);
     } catch {
       const rango = document.createRange();
