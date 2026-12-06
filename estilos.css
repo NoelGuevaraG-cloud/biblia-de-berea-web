@@ -57,9 +57,14 @@ figcaption { color: var(--oro); font-size: .9rem; letter-spacing: .075em; }
 .transferencia { padding: clamp(1rem, 4vw, 1.65rem); border: 1px solid var(--linea); border-inline-start: 4px solid #aa813c; border-radius: .35rem; background: #f1ecdf; }
 .transferencia h3 { margin: 0 0 .4rem; font: 500 1.32rem / 1.25 Georgia, serif; }
 .cuentas { margin: .75rem 0 1rem; }
-.cuentas div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem 1rem; padding: .55rem 0; border-top: 1px solid var(--linea); }
+.cuentas div { display: grid; gap: .15rem; padding: .55rem 0; border-top: 1px solid var(--linea); }
 .cuentas div:last-child { border-bottom: 1px solid var(--linea); }
-.cuentas dd { font-variant-numeric: tabular-nums; }
+.cuentas dd { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .75rem; }
+.numero-cuenta { color: var(--tinta); font-size: 1.125rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.copiar-cuenta { min-height: 2.75rem; padding: .35rem .75rem; border: 1px solid #9b783d; border-radius: .3rem; background: var(--papel); color: var(--bosque); font: 650 1rem / 1.4 system-ui, sans-serif; cursor: pointer; }
+.copiar-cuenta:hover { background: #f7e8c8; }
+.copiar-cuenta:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+#estado-copia:empty { margin: 0; }
 .funciones { margin: 0; }
 .funciones div { padding: .65rem 0; border-top: 1px solid var(--linea); }
 .funciones div:last-child { border-bottom: 1px solid var(--linea); }
