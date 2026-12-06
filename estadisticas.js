@@ -1,11 +1,11 @@
-async function mostrarContador(destino, url, formatear) {
+async function mostrarContador(destino, url, formatear, admitirSinRegistros = false) {
   try {
     const respuesta = await fetch(url, {
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
       signal: AbortSignal.timeout(8000),
     });
-    if (!respuesta.ok) return;
+    if (!respuesta.ok && !(admitirSinRegistros && respuesta.status === 404)) return;
     const total = formatear(await respuesta.json());
     if (total !== null) destino.textContent = total;
   } catch {
@@ -13,25 +13,40 @@ async function mostrarContador(destino, url, formatear) {
   }
 }
 
+function totalGoatCounter(datos) {
+  return typeof datos?.count === 'string' && datos.count.trim() ? datos.count : null;
+}
+
 const codigo = document.querySelector('#alcance').dataset.goatcounterSite;
+const enlace = document.querySelector('a#descargar-apk');
 if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(codigo)) {
   const sitio = `https://${codigo}.goatcounter.com`;
-  const visitas = document.querySelector('#total-visitas');
-  visitas.textContent = 'Datos todavía no disponibles';
+  const rutaPortada = '/biblia-de-berea-web';
 
   const medicion = document.createElement('script');
   medicion.async = true;
   medicion.referrerPolicy = 'no-referrer';
   medicion.dataset.goatcounter = `${sitio}/count`;
+  medicion.dataset.goatcounterSettings = JSON.stringify({ path: rutaPortada });
   medicion.src = 'https://gc.zgo.at/count.js';
   document.head.append(medicion);
 
-  mostrarContador(visitas, `${sitio}/counter/TOTAL.json?start=2026-12-05`, datos =>
-    typeof datos?.count === 'string' && datos.count.trim() ? datos.count : null
+  mostrarContador(
+    document.querySelector('#total-visitas'),
+    `${sitio}/counter/${rutaPortada}.json?start=2026-12-05`,
+    totalGoatCounter
   );
+  const evento = enlace?.dataset.goatcounterClick;
+  if (evento) {
+    mostrarContador(
+      document.querySelector('#total-clics'),
+      `${sitio}/counter/${encodeURIComponent(evento)}.json`,
+      totalGoatCounter,
+      true
+    );
+  }
 }
 
-const enlace = document.querySelector('a#descargar-apk');
 const repositorio = 'NoelGuevaraG-cloud/biblia-de-berea-web';
 const prefijo = `/${repositorio}/releases/download/`;
 const archivo = enlace && new URL(enlace.href);
