@@ -39,8 +39,7 @@ h1 { font-size: clamp(3rem, 6.8vw, 6.3rem); letter-spacing: -.055em; }
 .introduccion { max-width: 33ch; margin-bottom: 1.8rem; color: #e0e9df; font-size: 1.08rem; }
 .boton { display: inline-block; width: fit-content; max-width: 100%; padding: .7rem 1.1rem; border: 1px solid transparent; border-radius: .3rem; background: var(--oro); color: var(--bosque); font: 650 1rem / 1.5 system-ui, sans-serif; text-decoration: none; }
 a.boton:hover { background: #f7d897; }
-a.boton:focus-visible { outline-color: var(--papel); }
-.boton:disabled { background: #e8dfcd; border-color: #cdbfa4; color: #4a4b3c; cursor: default; }
+.portada a.boton:focus-visible { outline-color: var(--papel); }
 .versiculo { padding: clamp(1.4rem, 4vw, 3.25rem); border: 1px solid #e4bd7370; border-radius: 7rem 7rem .4rem .4rem; text-align: center; background: #102d2438; }
 .versiculo img { margin-inline: auto; max-width: 100%; height: auto; }
 figure { margin: 1rem 0 0; }
@@ -78,5 +77,4 @@ footer { border-top: 2px solid #aa813c; }
 
 @media (forced-colors: active) {
   .boton { border-color: ButtonText; }
-  .boton:disabled { border-color: GrayText; color: GrayText; }
 }

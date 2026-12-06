@@ -8,6 +8,6 @@ El destino es el repositorio público `NoelGuevaraG-cloud/biblia-de-berea-web`. 
 
 La URL prevista es `https://noelguevarag-cloud.github.io/biblia-de-berea-web/`. Para confirmar el despliegue, abre la URL sin iniciar sesión y comprueba que carga la portada y que se ven los estilos, el icono y el estado de descarga.
 
-## Antes de habilitar la descarga
+## APK de prueba
 
-Publica el APK firmado en una ubicación pública del repositorio web, publica la información de privacidad y las licencias aplicables a la versión, y sustituye el botón deshabilitado por un enlace directo al archivo. Comprueba que el enlace descarga la versión prevista.
+El enlace de descarga de `index.html` apunta al APK firmado adjunto a la publicación de prueba `v0.9.5-prueba` de este repositorio web. Para actualizarlo, comprueba primero la firma, el identificador de la app y la versión del APK. Añade el archivo a una publicación nueva del repositorio web y verifica el enlace sin iniciar sesión antes de actualizar la página.
