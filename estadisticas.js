@@ -2,6 +2,7 @@ async function mostrarContador(destino, url, formatear, admitirSinRegistros = fa
   try {
     const respuesta = await fetch(url, {
       credentials: 'omit',
+      cache: admitirSinRegistros ? 'no-cache' : 'default',
       referrerPolicy: 'no-referrer',
       signal: AbortSignal.timeout(8000),
     });
