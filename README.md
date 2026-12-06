@@ -14,5 +14,5 @@ La descarga pública está en pausa. Para reactivarla, comprueba la firma, el id
 
 ## Contadores
 
-- **Visitas.** Crea o abre el sitio en GoatCounter. En **Settings**, activa **Allow adding visitor counts on your website** y deja desactivado el registro de visitas individuales. En `index.html`, completa `data-goatcounter-site` con el código del sitio, la parte que va antes de `.goatcounter.com`. La página carga la medición y consulta el total solo si el código está configurado.
+- **Visitas.** Crea o abre el sitio en GoatCounter. En **Settings**, activa **Allow adding visitor counts on your website** y deja desactivado el registro de visitas individuales. En `index.html`, completa `data-goatcounter-site` con el código del sitio, la parte que va antes de `.goatcounter.com`. Con el código configurado, la página consulta el total desde el 5 de diciembre de 2026, fecha de activación. GoatCounter puede tardar hasta cuatro horas en reflejar visitas nuevas en su contador público.
 - **Descargas.** Al habilitar el próximo APK, conserva `id="descargar-apk"` en el enlace directo de GitHub Releases. El contador lee las descargas del archivo concreto enlazado. Durante la pausa, no consulta la API ni muestra un cero.

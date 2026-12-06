@@ -26,7 +26,7 @@ if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(codigo)) {
   medicion.src = 'https://gc.zgo.at/count.js';
   document.head.append(medicion);
 
-  mostrarContador(visitas, `${sitio}/counter/TOTAL.json`, datos =>
+  mostrarContador(visitas, `${sitio}/counter/TOTAL.json?start=2026-12-05`, datos =>
     typeof datos?.count === 'string' && datos.count.trim() ? datos.count : null
   );
 }
