@@ -10,7 +10,7 @@ La URL prevista es `https://noelguevarag-cloud.github.io/biblia-de-berea-web/`. 
 
 ## APK de prueba
 
-La descarga pública está en pausa. Para reactivarla, comprueba la firma, el identificador de la app y la versión del APK. Adjunta el archivo a una publicación del repositorio web y verifica el enlace sin iniciar sesión antes de habilitarlo en `index.html`.
+La página enlaza el APK firmado 0.9.6 de la publicación `v0.9.6` de este repositorio web. Para actualizar la descarga, comprueba la firma, el identificador y la versión del nuevo APK. Adjunta el archivo a una publicación del repositorio web y verifica el enlace antes de actualizarlo en `index.html`.
 
 ## Contadores
 
