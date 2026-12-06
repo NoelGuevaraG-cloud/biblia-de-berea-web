@@ -72,6 +72,7 @@ dd { margin: 0; }
 .alcance h2 { font-size: clamp(1.55rem, 3vw, 2rem); }
 .alcance dl { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 1rem 0 0; }
 .alcance dd { color: var(--muted); font-variant-numeric: tabular-nums; }
+.nota-alcance { max-width: 65ch; margin: .85rem 0 0; color: var(--muted); }
 footer { border-top: 2px solid #aa813c; }
 
 @media (max-width: 44rem) {
