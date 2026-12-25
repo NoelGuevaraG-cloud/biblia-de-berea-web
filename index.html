@@ -7,8 +7,8 @@
   <meta name="description" content="Biblia de Berea, una aplicación gratuita para leer y estudiar las Escrituras en Android.">
   <title>Biblia de Berea · Lectura y estudio bíblico</title>
   <link rel="icon" href="./marca.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./estilos.css?v=8">
-  <script src="./estadisticas.js?v=4" defer></script>
+  <link rel="stylesheet" href="./estilos.css?v=9">
+  <script src="./estadisticas.js?v=5" defer></script>
   <script src="./ofrenda.js?v=5" defer></script>
 </head>
 <body>
@@ -55,6 +55,8 @@
         <div><dt>Reina-Valera 1909</dt><dd>Lectura por libros y capítulos.</dd></div>
         <div><dt>Concordancia Strong</dt><dd>Una referencia para estudiar palabras de los idiomas originales.</dd></div>
         <div><dt>Lectura sin conexión</dt><dd>Consulta el contenido bíblico sin datos móviles ni Wi-Fi.</dd></div>
+        <div><dt>Progreso y estadísticas</dt><dd>Marca capítulos leídos, consulta tu historial y observa el avance de tu lectura.</dd></div>
+        <div><dt>Recordatorios y versículo del día</dt><dd>Dos avisos independientes, con horarios configurables, sin necesidad de Internet. La puntualidad depende de los permisos y el ahorro de energía de Android.</dd></div>
       </dl>
     </section>
 
@@ -75,10 +77,20 @@
     <section class="ancho descarga" id="descarga" aria-labelledby="titulo-descarga">
       <div>
         <h2 id="titulo-descarga">Descarga gratuita para Android</h2>
-        <p id="estado-descarga">Versión 0.9.6 · APK firmado · Android 8.0 o posterior.</p>
-        <p>Si actualizas desde la v0.9.5 firmada, exporta primero un respaldo desde la aplicación.</p>
+        <p id="estado-descarga">Versión estable 0.9.9 · APK firmado · Android 8.0 o posterior.</p>
+        <p>Incluye estadísticas de lectura, recordatorios independientes, versículo del día y mejoras de diseño. Reina-Valera 1909, sin conexión.</p>
+        <p>Antes de actualizar una versión firmada con el certificado original, exporta un respaldo desde la aplicación. Instala como actualización, sin desinstalar ni borrar los datos.</p>
+        <p class="huella-apk">SHA-256 del APK firmado: <code>497a55a581461b9b2bd2670f1cb5b9a580eb7c667694a262286ba984ef238eb4</code></p>
       </div>
-      <a class="boton" id="descargar-apk" href="https://github.com/NoelGuevaraG-cloud/biblia-de-berea-web/releases/download/v0.9.6/Biblia-de-Berea-v0.9.6.apk" aria-describedby="estado-descarga" data-goatcounter-click="clic-descargar-apk" data-goatcounter-no-session="1">Descargar APK gratis</a>
+      <a class="boton" id="descargar-apk-099" href="https://github.com/NoelGuevaraG-cloud/biblia-de-berea-web/releases/download/v0.9.9/Biblia-de-Berea-v0.9.9.apk" aria-describedby="estado-descarga" data-goatcounter-click="clic-descargar-apk-v0.9.9" data-goatcounter-no-session="1">Descargar V0.9.9 gratis</a>
+      <div class="version-anterior">
+        <div>
+          <h3>Versión anterior</h3>
+          <p id="estado-descarga-anterior">Versión 0.9.6 · APK firmado · Android 8.0 o posterior.</p>
+          <p>Disponible para referencia histórica. Android normalmente no permite instalar una versión anterior encima de una más reciente.</p>
+        </div>
+        <a class="boton" id="descargar-apk" href="https://github.com/NoelGuevaraG-cloud/biblia-de-berea-web/releases/download/v0.9.6/Biblia-de-Berea-v0.9.6.apk" aria-describedby="estado-descarga-anterior" data-goatcounter-click="clic-descargar-apk" data-goatcounter-no-session="1">Descargar V0.9.6</a>
+      </div>
     </section>
 
     <section class="ancho seccion ofrenda" id="ofrenda" aria-labelledby="titulo-ofrenda">
@@ -127,7 +139,7 @@
       <section id="privacidad" aria-labelledby="titulo-privacidad">
         <h2 id="titulo-privacidad">Privacidad</h2>
         <p>Esta web no incluye formularios, publicidad ni cookies propias. GitHub Pages registra la dirección IP de los visitantes por seguridad. Usamos GoatCounter para medir las visitas y los clics en el botón de descarga de forma agregada y sin cookies.</p>
-        <p>La versión 0.9.6 de Android funciona sin permiso de Internet. Guarda el progreso y los estudios en el dispositivo. Al exportar un respaldo, tú eliges dónde guardar el archivo.</p>
+        <p>La versión 0.9.9 de Android funciona sin permiso de Internet. Guarda el progreso y los estudios en el dispositivo. Al exportar un respaldo, tú eliges dónde guardar el archivo.</p>
         <p><a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">Declaración de privacidad de GitHub</a></p>
         <p><a href="https://www.goatcounter.com/help/privacy" rel="noreferrer">Política de privacidad de GoatCounter</a></p>
       </section>
@@ -140,10 +152,12 @@
       <h2 id="titulo-alcance">Alcance del proyecto</h2>
       <dl>
         <div><dt>Visitas a la web</dt><dd id="total-visitas">Datos todavía no disponibles</dd></div>
-        <div><dt>Clics en Descargar APK</dt><dd id="total-clics">Datos todavía no disponibles</dd></div>
+        <div><dt>Clics de descarga V0.9.6</dt><dd id="total-clics">Datos todavía no disponibles</dd></div>
+        <div><dt>Clics de descarga V0.9.9</dt><dd id="total-clics-099">Datos todavía no disponibles</dd></div>
         <div><dt>Descargas del APK 0.9.6 en GitHub</dt><dd id="total-descargas">Datos todavía no disponibles</dd></div>
+        <div><dt>Descargas del APK 0.9.9 en GitHub</dt><dd id="total-descargas-099">Datos todavía no disponibles</dd></div>
       </dl>
-      <p class="nota-alcance">GoatCounter registra los clics en el botón de esta página. GitHub cuenta las descargas del APK, incluidas las que se hacen desde un enlace directo. Cada cifra se actualiza a su propio ritmo.</p>
+      <p class="nota-alcance">GoatCounter registra los clics en el botón de esta página. GitHub cuenta las descargas del APK, incluidas las que se hacen desde un enlace directo. Los contadores se mantienen separados por versión y cada cifra se actualiza a su propio ritmo.</p>
     </section>
   </main>
 
