@@ -18,8 +18,12 @@ function totalGoatCounter(datos) {
   return typeof datos?.count === 'string' && datos.count.trim() ? datos.count : null;
 }
 
+// Cada versión conserva un evento GoatCounter y un activo GitHub independientes.
+const versiones = [
+  { enlace: '#descargar-apk', clics: '#total-clics', descargas: '#total-descargas', etiqueta: 'v0.9.6', nombre: 'Biblia-de-Berea-v0.9.6.apk' },
+  { enlace: '#descargar-apk-099', clics: '#total-clics-099', descargas: '#total-descargas-099', etiqueta: 'v0.9.9', nombre: 'Biblia-de-Berea-v0.9.9.apk' },
+];
 const codigo = document.querySelector('#alcance').dataset.goatcounterSite;
-const enlace = document.querySelector('a#descargar-apk');
 if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(codigo)) {
   const sitio = `https://${codigo}.goatcounter.com`;
   const rutaPortada = '/biblia-de-berea-web';
@@ -37,32 +41,33 @@ if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(codigo)) {
     `${sitio}/counter/${rutaPortada}.json?start=2026-12-05`,
     totalGoatCounter
   );
-  const evento = enlace?.dataset.goatcounterClick;
-  if (evento) {
-    mostrarContador(
-      document.querySelector('#total-clics'),
-      `${sitio}/counter/${encodeURIComponent(evento)}.json`,
-      totalGoatCounter,
-      true
-    );
+  for (const version of versiones) {
+    const evento = document.querySelector(version.enlace)?.dataset.goatcounterClick;
+    const destino = document.querySelector(version.clics);
+    if (evento && destino) {
+      mostrarContador(
+        destino,
+        `${sitio}/counter/${encodeURIComponent(evento)}.json`,
+        totalGoatCounter,
+        true
+      );
+    }
   }
 }
 
 const repositorio = 'NoelGuevaraG-cloud/biblia-de-berea-web';
-const prefijo = `/${repositorio}/releases/download/`;
-const archivo = enlace && new URL(enlace.href);
-if (archivo?.origin === 'https://github.com' && archivo.pathname.startsWith(prefijo)) {
-  const [etiqueta, nombre, extra] = archivo.pathname.slice(prefijo.length).split('/');
-  if (etiqueta && nombre?.toLowerCase().endsWith('.apk') && extra === undefined) {
-    const descargas = document.querySelector('#total-descargas');
-    descargas.textContent = 'Datos todavía no disponibles';
-    const api = `https://api.github.com/repos/${repositorio}/releases/tags/${etiqueta}`;
-    mostrarContador(descargas, api, datos => {
-      const adjunto = Array.isArray(datos?.assets) &&
-        datos.assets.find(activo => activo?.browser_download_url === archivo.href);
-      return Number.isSafeInteger(adjunto?.download_count) && adjunto.download_count >= 0
-        ? new Intl.NumberFormat('es-NI').format(adjunto.download_count)
-        : null;
-    });
-  }
+for (const version of versiones) {
+  const enlace = document.querySelector(version.enlace);
+  const destino = document.querySelector(version.descargas);
+  const urlEsperada = `https://github.com/${repositorio}/releases/download/${version.etiqueta}/${version.nombre}`;
+  if (!destino || enlace?.href !== urlEsperada) continue;
+  const api = `https://api.github.com/repos/${repositorio}/releases/tags/${version.etiqueta}`;
+  mostrarContador(destino, api, datos => {
+    if (datos?.tag_name !== version.etiqueta || datos?.draft || datos?.prerelease) return null;
+    const adjunto = Array.isArray(datos?.assets) &&
+      datos.assets.find(activo => activo?.name === version.nombre && activo?.browser_download_url === urlEsperada);
+    return Number.isSafeInteger(adjunto?.download_count) && adjunto.download_count >= 0
+      ? new Intl.NumberFormat('es-NI').format(adjunto.download_count)
+      : null;
+  });
 }
